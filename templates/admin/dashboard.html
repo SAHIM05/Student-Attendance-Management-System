@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - CEMS{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Total Users</h5>
+                <h2 class="mb-0">{{ total_users }}</h2>
+                <small>Students: {{ students_count }} | Organizers: {{ organizers_count }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Total Events</h5>
+                <h2 class="mb-0">{{ total_events }}</h2>
+                <small>Upcoming: {{ upcoming_events }} | Completed: {{ completed_events }}</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Registrations</h5>
+                <h2 class="mb-0">{{ total_registrations }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Resources</h5>
+                <h2 class="mb-0">{{ total_resources }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">Recent Events</h4>
+    </div>
+    <div class="card-body">
+        {% if recent_events %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Organizer</th>
+                            <th>Date</th>
+                            <th>Participants</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in recent_events %}
+                            <tr>
+                                <td>{{ event.title }}</td>
+                                <td>{{ event.organizer.username }}</td>
+                                <td>{{ event.event_date.strftime('%b %d, %Y') }}</td>
+                                <td>{{ event.get_registered_count() }}/{{ event.capacity }}</td>
+                                <td>
+                                    <span class="badge bg-{{ 'success' if event.status == 'upcoming' else 'secondary' }}">
+                                        {{ event.status|title }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No events yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

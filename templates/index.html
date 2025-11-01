@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Home - College Event Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto text-center">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Welcome to CEMS</h1>
+            <p class="lead">College Event Management System</p>
+            <hr class="my-4">
+            <p>A centralized platform for managing all college events efficiently. Students can register for events, organizers can manage schedules, and administrators can monitor activities.</p>
+            
+            {% if not current_user.is_authenticated %}
+                <div class="mt-4">
+                    <a class="btn btn-primary btn-lg me-2" href="{{ url_for('auth.login') }}" role="button">Login</a>
+                    <a class="btn btn-outline-primary btn-lg" href="{{ url_for('auth.register') }}" role="button">Register</a>
+                </div>
+            {% else %}
+                <div class="mt-4">
+                    {% if current_user.role == 'student' %}
+                        <a class="btn btn-primary btn-lg" href="{{ url_for('student.dashboard') }}" role="button">Go to Dashboard</a>
+                    {% elif current_user.role == 'organizer' %}
+                        <a class="btn btn-primary btn-lg" href="{{ url_for('organizer.dashboard') }}" role="button">Go to Dashboard</a>
+                    {% elif current_user.role == 'admin' %}
+                        <a class="btn btn-primary btn-lg" href="{{ url_for('admin.dashboard') }}" role="button">Go to Dashboard</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">📚 Students</h3>
+                        <p class="card-text">View and register for upcoming events, track your participation, and provide feedback.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">🎯 Organizers</h3>
+                        <p class="card-text">Create and manage events, track participants, mark attendance, and book resources.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">⚙️ Admins</h3>
+                        <p class="card-text">Monitor all activities, manage users, generate reports, and oversee system operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

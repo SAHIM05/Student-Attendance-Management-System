@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Events - CEMS{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">All Events</h2>
+
+{% if events %}
+    <div class="row">
+        {% for event in events %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ event.title }}</h5>
+                        <p class="card-text">{{ event.description[:100] }}...</p>
+                        <ul class="list-unstyled">
+                            <li><strong>Date:</strong> {{ event.event_date.strftime('%b %d, %Y') }}</li>
+                            <li><strong>Time:</strong> {{ event.event_date.strftime('%I:%M %p') }}</li>
+                            <li><strong>Venue:</strong> {{ event.venue }}</li>
+                            <li><strong>Department:</strong> {{ event.department or 'All' }}</li>
+                            <li><strong>Capacity:</strong> {{ event.get_registered_count() }}/{{ event.capacity }}</li>
+                        </ul>
+                        
+                        {% if event.id in registered_event_ids %}
+                            <span class="badge bg-success mb-2">✓ Registered</span>
+                        {% elif event.is_full() %}
+                            <span class="badge bg-danger mb-2">Full</span>
+                        {% else %}
+                            <a href="{{ url_for('student.register_event', event_id=event.id) }}" class="btn btn-primary btn-sm">Register Now</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No events available at the moment. Check back later!
+    </div>
+{% endif %}
+{% endblock %}

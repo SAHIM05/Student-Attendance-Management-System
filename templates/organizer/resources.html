@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Resources - CEMS{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Available Resources</h2>
+
+{% if resources %}
+    <div class="row">
+        {% for resource in resources %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ resource.name }}</h5>
+                        <p class="card-text">
+                            <strong>Type:</strong> {{ resource.resource_type|title }}<br>
+                            <strong>Description:</strong> {{ resource.description or 'N/A' }}<br>
+                            <strong>Status:</strong> 
+                            {% if resource.availability %}
+                                <span class="badge bg-success">Available</span>
+                            {% else %}
+                                <span class="badge bg-danger">Not Available</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No resources available at the moment.
+    </div>
+{% endif %}
+{% endblock %}

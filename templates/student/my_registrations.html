@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}My Registrations - CEMS{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">My Registrations</h2>
+
+{% if registrations %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Event Title</th>
+                    <th>Date & Time</th>
+                    <th>Venue</th>
+                    <th>Registration Date</th>
+                    <th>Attendance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for registration in registrations %}
+                    <tr>
+                        <td>{{ registration.event.title }}</td>
+                        <td>{{ registration.event.event_date.strftime('%b %d, %Y %I:%M %p') }}</td>
+                        <td>{{ registration.event.venue }}</td>
+                        <td>{{ registration.registration_date.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            {% if registration.attendance_status == 'present' %}
+                                <span class="badge bg-success">Present</span>
+                            {% elif registration.attendance_status == 'absent' %}
+                                <span class="badge bg-danger">Absent</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Registered</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if registration.event.status == 'completed' %}
+                                <a href="{{ url_for('student.submit_feedback', event_id=registration.event.id) }}" class="btn btn-sm btn-info">Feedback</a>
+                            {% elif registration.event.event_date > now() %}
+                                <a href="{{ url_for('student.unregister_event', event_id=registration.event.id) }}" 
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Are you sure you want to unregister?')">Unregister</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        You haven't registered for any events yet. <a href="{{ url_for('student.events') }}">Browse events</a> to get started!
+    </div>
+{% endif %}
+{% endblock %}

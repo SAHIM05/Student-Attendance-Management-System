@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - CEMS{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">System Reports</h2>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Event-wise Participation</h5>
+            </div>
+            <div class="card-body">
+                {% if event_stats %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Department</th>
+                                    <th>Date</th>
+                                    <th>Participants</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stat in event_stats %}
+                                    <tr>
+                                        <td>{{ stat.title }}</td>
+                                        <td>{{ stat.department or 'All' }}</td>
+                                        <td>{{ stat.event_date.strftime('%b %d, %Y') }}</td>
+                                        <td><span class="badge bg-primary">{{ stat.participants }}</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No event data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Department-wise Participation</h5>
+            </div>
+            <div class="card-body">
+                {% if dept_stats %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Total Registrations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for stat in dept_stats %}
+                                    <tr>
+                                        <td>{{ stat.department }}</td>
+                                        <td><span class="badge bg-success">{{ stat.total_registrations }}</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted">No department data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Event Feedback Summary</h5>
+    </div>
+    <div class="card-body">
+        {% if feedback_stats %}
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Average Rating</th>
+                            <th>Total Feedback</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for stat in feedback_stats %}
+                            <tr>
+                                <td>{{ stat.title }}</td>
+                                <td>
+                                    <span class="badge bg-warning">
+                                        {{ "%.2f"|format(stat.avg_rating) }} / 5.0
+                                    </span>
+                                </td>
+                                <td>{{ stat.feedback_count }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No feedback data available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

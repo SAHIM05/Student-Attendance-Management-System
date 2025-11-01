@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - CEMS{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Student Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">My Registrations</h5>
+                <h2 class="mb-0">{{ registered_count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Upcoming Events</h5>
+                <h2 class="mb-0">{{ upcoming_events|length }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Department</h5>
+                <h2 class="mb-0">{{ current_user.department }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">Upcoming Events</h4>
+    </div>
+    <div class="card-body">
+        {% if upcoming_events %}
+            <div class="list-group">
+                {% for event in upcoming_events %}
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ event.title }}</h5>
+                            <small>{{ event.event_date.strftime('%b %d, %Y %I:%M %p') }}</small>
+                        </div>
+                        <p class="mb-1">{{ event.description[:100] }}...</p>
+                        <small>📍 {{ event.venue }} | 👥 {{ event.get_registered_count() }}/{{ event.capacity }}</small>
+                        <div class="mt-2">
+                            {% if event.id in registered_event_ids %}
+                                <span class="badge bg-success">Registered</span>
+                            {% else %}
+                                <a href="{{ url_for('student.register_event', event_id=event.id) }}" class="btn btn-sm btn-primary">Register</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="mt-3">
+                <a href="{{ url_for('student.events') }}" class="btn btn-outline-primary">View All Events</a>
+            </div>
+        {% else %}
+            <p class="text-muted">No upcoming events at the moment.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
